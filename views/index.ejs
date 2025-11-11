@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="stylesheet" href="/styles.css"/>
+    <title>GET Values</title>
+  </head>
+  <body>
+    <h1>Get all POSTS HERE</h1>
+      <%
+       for(post of posts)
+       {
+         %>
+    <div class="post">
+
+      <h3 class="heading"><%= post.username %></h3>
+      <P class="heading"><%= post.content %></P>
+      <a href ="http://localhost:8080/posts/<%= post.id %>">View Post</a>
+      <a href="http://localhost:8080/posts/<%= post.id %>/edit">Edit Post</a>
+      <br>
+      <form method="post" action="/posts/<%= post.id %>?_method=DELETE" style="display:inline;"><button>Delete</button></form>
+          </div>
+
+      <% 
+    }
+    %>
+    <a href="http://localhost:8080/posts/new">CreateNew Post</a>
+  </body>
+</html>
